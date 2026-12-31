@@ -25,6 +25,7 @@ Usage:
 import sys
 import os
 import json
+import re
 import time
 from datetime import datetime, timezone
 
@@ -78,6 +79,24 @@ def append_result(record: dict, results_path: str = RESULTS_PATH) -> None:
         f.flush()
 
 
+def count_outcomes(messages: list) -> dict:
+    """
+    Counts what a run actually delivered, from the tools' own results:
+    companies in the last successful organize_results output, and how many
+    draft reviews ended in a rejection. Reaching the final step alone
+    says nothing about whether the requested companies were found.
+    """
+    results = [(getattr(m, "name", None), str(m.content)) for m in messages if type(m).__name__ == "ToolMessage"]
+    organized = [c for name, c in results if name == "organize_results" and c.startswith("Company:")]
+    reviews = [c for name, c in results if name == "critique_email"]
+    return {
+        "companies_delivered": len(re.findall(r"^Company:", organized[-1], re.MULTILINE)) if organized else 0,
+        "drafts_reviewed": len(reviews),
+        "drafts_rejected": sum(c.startswith("NEEDS REVISION") for c in reviews),
+        "reviews_failed": sum("critique call failed" in c for c in reviews),
+    }
+
+
 def run_one_query(query_entry: dict) -> dict:
     """
     Runs a single query through the real agent and returns a
@@ -89,6 +108,7 @@ def run_one_query(query_entry: dict) -> dict:
     graph = build_agent()
     tool_calls_seen = []
     final_output = ""
+    messages = []
 
     full_input = f"{query_entry['query']}. Offering: {query_entry['offering']}"
     start = time.time()
@@ -125,6 +145,7 @@ def run_one_query(query_entry: dict) -> dict:
         "tool_call_count": len(tool_calls_seen),
         "tools_used": sorted(set(tool_calls_seen)),
         "organize_results_called": organize_results_called,
+        **count_outcomes(messages),
         "final_output_preview": final_output[:800],
         "timestamp": datetime.now(timezone.utc).isoformat(),
         "prompt_version": PROMPT_VERSION,

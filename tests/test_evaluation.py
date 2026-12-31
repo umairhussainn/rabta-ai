@@ -255,6 +255,8 @@ def test_run_one_query_counts_tools_and_completion():
     assert record["tool_call_count"] == 2
     assert record["organize_results_called"] is True
     assert record["final_output_preview"] == "Final answer"
+    assert record["companies_delivered"] == 1
+    assert record["drafts_reviewed"] == 0
     print("PASS: the evaluation runner counts tool calls and detects completion")
 
 

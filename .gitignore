@@ -9,3 +9,7 @@ data/*.db
 
 # One-time helper for the author's computer
 rename-to-rabta-ai.ps1
+
+# Raw evaluation output contains real people's email addresses
+evaluation/results.jsonl
+evaluation/manual_scores_template.csv
