@@ -80,7 +80,7 @@ The Streamlit frontend is a three-tab dashboard: **Search** (run a query, watch 
 ## Setup
 
 ```bash
-git clone https://github.com/YOUR-USERNAME/rabta-ai.git
+git clone https://github.com/umairhussainn/rabta-ai.git
 cd rabta-ai
 python -m venv venv
 source venv/bin/activate        # Windows: venv\Scripts\activate
