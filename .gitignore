@@ -1,0 +1,11 @@
+.env
+__pycache__/
+*.pyc
+data/sessions.db
+.venv/
+venv/
+data/*.db
+.streamlit/secrets.toml
+
+# One-time helper for the author's computer
+rename-to-rabta-ai.ps1

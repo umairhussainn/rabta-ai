@@ -1,0 +1,24 @@
+# Agent framework
+# Pinned exactly, not >=: the agent API changed significantly between
+# major LangChain versions (create_react_agent/AgentExecutor vs the
+# current LangGraph-based create_agent). An unpinned install could
+# silently pull a different API surface than what app/agent.py uses.
+langchain==1.3.15
+langchain-google-genai==4.3.4
+langgraph==1.2.11
+
+# LLM
+
+# Search & scraping
+beautifulsoup4>=4.12.0
+requests>=2.31.0
+
+# Structured output
+pydantic>=2.6.0
+
+# Backend & frontend
+# The interface uses layout features missing from older versions.
+streamlit>=1.65.0,<2
+
+# Config
+python-dotenv>=1.0.0
